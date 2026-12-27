@@ -1,0 +1,10 @@
+/build/
+/backup_before_*/
+/MANIFEST.json
+/BANNER_MANIFEST.json
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+*.vcd
+*.fst
