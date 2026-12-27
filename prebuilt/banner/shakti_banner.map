@@ -1,0 +1,68 @@
+
+Discarded input sections
+
+ .comment       0x00000000       0x27 /tmp/ccExURpi.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ROM              0x00001000         0x00001000         xr
+RAM              0x80000000         0x00001000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x00001000      0x504
+ *(.text.init)
+ .text.init     0x00001000       0x6c /tmp/cc1INh95.o
+                0x00001000                _start
+ *(.text .text.*)
+ .text          0x0000106c        0x0 /tmp/cc1INh95.o
+ .text          0x0000106c       0xcc /tmp/ccExURpi.o
+ .text.startup  0x00001138      0x220 /tmp/ccExURpi.o
+                0x00001138                main
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata        0x00001358      0x1ac /tmp/ccExURpi.o
+                0x00001504                        . = ALIGN (0x4)
+
+.rela.dyn       0x00001504        0x0
+ .rela.text.init
+                0x00001504        0x0 /tmp/cc1INh95.o
+
+.data           0x80000000        0x4 load address 0x00001504
+                0x80000000                        . = ALIGN (0x4)
+                0x80000000                        _sdata = .
+                0x80000800                        __global_pointer$ = (. + 0x800)
+ *(.sdata .sdata.* .data .data.*)
+ .data          0x80000000        0x0 /tmp/cc1INh95.o
+ .data          0x80000000        0x4 /tmp/ccExURpi.o
+                0x80000004                        . = ALIGN (0x4)
+                0x80000004                        _edata = .
+                0x00001504                        _sidata = LOADADDR (.data)
+
+.bss            0x80000004        0x4 load address 0x00001508
+                0x80000004                        . = ALIGN (0x4)
+                0x80000004                        _sbss = .
+ *(.sbss .sbss.* .bss .bss.*)
+ .bss           0x80000004        0x0 /tmp/cc1INh95.o
+ .bss           0x80000004        0x4 /tmp/ccExURpi.o
+ *(COMMON)
+                0x80000008                        . = ALIGN (0x4)
+                0x80000008                        _ebss = .
+                0x80001000                        _stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00000001                        ASSERT ((_ebss <= (_stack_top - 0x200)), Reserve at least 512 bytes for the stack)
+
+/DISCARD/
+ *(.comment)
+ *(.eh_frame*)
+LOAD /tmp/cc1INh95.o
+LOAD /tmp/ccExURpi.o
+OUTPUT(build/shakti_banner.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x1c
+ .riscv.attributes
+                0x00000000       0x1a /tmp/cc1INh95.o
+ .riscv.attributes
+                0x0000001a       0x1c /tmp/ccExURpi.o

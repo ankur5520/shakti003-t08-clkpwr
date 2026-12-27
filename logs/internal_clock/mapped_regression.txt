@@ -1,0 +1,1 @@
+PASS: mapped 111 RV32I/CSR/trap store checks; ALU shifts/compares, hazards, load-use, x0, branches, JAL, MISA, CSR RMW, illegal MUL, MRET (3037 cycles)

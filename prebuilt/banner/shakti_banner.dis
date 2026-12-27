@@ -1,0 +1,282 @@
+
+build/shakti_banner.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00001000 <_start>:
+    1000:	80000117          	auipc	sp,0x80000
+    1004:	00010113          	mv	sp,sp
+    1008:	7ffff197          	auipc	gp,0x7ffff
+    100c:	7f818193          	add	gp,gp,2040 # 80000800 <__global_pointer$>
+    1010:	00000297          	auipc	t0,0x0
+    1014:	4f428293          	add	t0,t0,1268 # 1504 <_sidata>
+    1018:	7ffff317          	auipc	t1,0x7ffff
+    101c:	fe830313          	add	t1,t1,-24 # 80000000 <upper_bound>
+    1020:	7ffff397          	auipc	t2,0x7ffff
+    1024:	fe438393          	add	t2,t2,-28 # 80000004 <demo_cycle>
+    1028:	00737c63          	bgeu	t1,t2,1040 <_start+0x40>
+    102c:	0002ae03          	lw	t3,0(t0)
+    1030:	01c32023          	sw	t3,0(t1)
+    1034:	00428293          	add	t0,t0,4
+    1038:	00430313          	add	t1,t1,4
+    103c:	fedff06f          	j	1028 <_start+0x28>
+    1040:	7ffff317          	auipc	t1,0x7ffff
+    1044:	fc430313          	add	t1,t1,-60 # 80000004 <demo_cycle>
+    1048:	7ffff397          	auipc	t2,0x7ffff
+    104c:	fc038393          	add	t2,t2,-64 # 80000008 <_ebss>
+    1050:	00737863          	bgeu	t1,t2,1060 <_start+0x60>
+    1054:	00032023          	sw	zero,0(t1)
+    1058:	00430313          	add	t1,t1,4
+    105c:	ff5ff06f          	j	1050 <_start+0x50>
+    1060:	00000097          	auipc	ra,0x0
+    1064:	0d8080e7          	jalr	216(ra) # 1138 <main>
+    1068:	0000006f          	j	1068 <_start+0x68>
+
+0000106c <uart_char>:
+    106c:	00011737          	lui	a4,0x11
+    1070:	30c72783          	lw	a5,780(a4) # 1130c <_sidata+0xfe08>
+    1074:	0027f793          	and	a5,a5,2
+    1078:	fe079ce3          	bnez	a5,1070 <uart_char+0x4>
+    107c:	0ff57513          	zext.b	a0,a0
+    1080:	30a72223          	sw	a0,772(a4)
+    1084:	00008067          	ret
+
+00001088 <uart_words>:
+    1088:	ff010113          	add	sp,sp,-16 # 80000ff0 <__global_pointer$+0x7f0>
+    108c:	00812423          	sw	s0,8(sp)
+    1090:	00112623          	sw	ra,12(sp)
+    1094:	00912223          	sw	s1,4(sp)
+    1098:	01212023          	sw	s2,0(sp)
+    109c:	00050413          	mv	s0,a0
+    10a0:	00042483          	lw	s1,0(s0)
+    10a4:	00440413          	add	s0,s0,4
+    10a8:	0ff4f513          	zext.b	a0,s1
+    10ac:	02050263          	beqz	a0,10d0 <uart_words+0x48>
+    10b0:	00400913          	li	s2,4
+    10b4:	fff90913          	add	s2,s2,-1
+    10b8:	00000097          	auipc	ra,0x0
+    10bc:	fb4080e7          	jalr	-76(ra) # 106c <uart_char>
+    10c0:	0084d493          	srl	s1,s1,0x8
+    10c4:	fc090ee3          	beqz	s2,10a0 <uart_words+0x18>
+    10c8:	0ff4f513          	zext.b	a0,s1
+    10cc:	fe0514e3          	bnez	a0,10b4 <uart_words+0x2c>
+    10d0:	00c12083          	lw	ra,12(sp)
+    10d4:	00812403          	lw	s0,8(sp)
+    10d8:	00412483          	lw	s1,4(sp)
+    10dc:	00012903          	lw	s2,0(sp)
+    10e0:	01010113          	add	sp,sp,16
+    10e4:	00008067          	ret
+
+000010e8 <uart_decimal>:
+    10e8:	ff010113          	add	sp,sp,-16
+    10ec:	00812423          	sw	s0,8(sp)
+    10f0:	00112623          	sw	ra,12(sp)
+    10f4:	00050413          	mv	s0,a0
+    10f8:	00900793          	li	a5,9
+    10fc:	00000513          	li	a0,0
+    1100:	0287e663          	bltu	a5,s0,112c <uart_decimal+0x44>
+    1104:	00050863          	beqz	a0,1114 <uart_decimal+0x2c>
+    1108:	03050513          	add	a0,a0,48
+    110c:	00000097          	auipc	ra,0x0
+    1110:	f60080e7          	jalr	-160(ra) # 106c <uart_char>
+    1114:	03040513          	add	a0,s0,48
+    1118:	00812403          	lw	s0,8(sp)
+    111c:	00c12083          	lw	ra,12(sp)
+    1120:	01010113          	add	sp,sp,16
+    1124:	00000317          	auipc	t1,0x0
+    1128:	f4830067          	jr	-184(t1) # 106c <uart_char>
+    112c:	ff640413          	add	s0,s0,-10
+    1130:	00150513          	add	a0,a0,1
+    1134:	fcdff06f          	j	1100 <uart_decimal+0x18>
+
+00001138 <main>:
+    1138:	fb010113          	add	sp,sp,-80
+    113c:	03312e23          	sw	s3,60(sp)
+    1140:	000047b7          	lui	a5,0x4
+    1144:	000019b7          	lui	s3,0x1
+    1148:	04812423          	sw	s0,72(sp)
+    114c:	03412c23          	sw	s4,56(sp)
+    1150:	03512a23          	sw	s5,52(sp)
+    1154:	03612823          	sw	s6,48(sp)
+    1158:	03712623          	sw	s7,44(sp)
+    115c:	35898413          	add	s0,s3,856 # 1358 <logo_runs>
+    1160:	04112623          	sw	ra,76(sp)
+    1164:	04912223          	sw	s1,68(sp)
+    1168:	05212023          	sw	s2,64(sp)
+    116c:	03812423          	sw	s8,40(sp)
+    1170:	03912223          	sw	s9,36(sp)
+    1174:	03a12023          	sw	s10,32(sp)
+    1178:	01b12e23          	sw	s11,28(sp)
+    117c:	00040737          	lui	a4,0x40
+    1180:	18078793          	add	a5,a5,384 # 4180 <_sidata+0x2c7c>
+    1184:	10f72023          	sw	a5,256(a4) # 40100 <_sidata+0x3ebfc>
+    1188:	0b440a93          	add	s5,s0,180
+    118c:	80000a37          	lui	s4,0x80000
+    1190:	80000b37          	lui	s6,0x80000
+    1194:	15040b93          	add	s7,s0,336
+    1198:	000407b7          	lui	a5,0x40
+    119c:	10000713          	li	a4,256
+    11a0:	10e7a423          	sw	a4,264(a5) # 40108 <_sidata+0x3ec04>
+    11a4:	0ac40513          	add	a0,s0,172
+    11a8:	00000097          	auipc	ra,0x0
+    11ac:	ee0080e7          	jalr	-288(ra) # 1088 <uart_words>
+    11b0:	35898c13          	add	s8,s3,856
+    11b4:	fff00d13          	li	s10,-1
+    11b8:	000c2903          	lw	s2,0(s8)
+    11bc:	004c0c13          	add	s8,s8,4
+    11c0:	0ff97793          	zext.b	a5,s2
+    11c4:	02078c63          	beqz	a5,11fc <main+0xc4>
+    11c8:	00400c93          	li	s9,4
+    11cc:	00797713          	and	a4,s2,7
+    11d0:	00271713          	sll	a4,a4,0x2
+    11d4:	00ea8733          	add	a4,s5,a4
+    11d8:	00072d83          	lw	s11,0(a4)
+    11dc:	0037d493          	srl	s1,a5,0x3
+    11e0:	fff48493          	add	s1,s1,-1
+    11e4:	0fa49e63          	bne	s1,s10,12e0 <main+0x1a8>
+    11e8:	fffc8c93          	add	s9,s9,-1
+    11ec:	00895913          	srl	s2,s2,0x8
+    11f0:	fc0c84e3          	beqz	s9,11b8 <main+0x80>
+    11f4:	0ff97793          	zext.b	a5,s2
+    11f8:	fc079ae3          	bnez	a5,11cc <main+0x94>
+    11fc:	0d440513          	add	a0,s0,212
+    1200:	00000097          	auipc	ra,0x0
+    1204:	e88080e7          	jalr	-376(ra) # 1088 <uart_words>
+    1208:	004a2783          	lw	a5,4(s4) # 80000004 <demo_cycle>
+    120c:	06300713          	li	a4,99
+    1210:	004a0493          	add	s1,s4,4
+    1214:	00178793          	add	a5,a5,1
+    1218:	00f77463          	bgeu	a4,a5,1220 <main+0xe8>
+    121c:	00100793          	li	a5,1
+    1220:	12c40513          	add	a0,s0,300
+    1224:	00f4a023          	sw	a5,0(s1)
+    1228:	00000097          	auipc	ra,0x0
+    122c:	e60080e7          	jalr	-416(ra) # 1088 <uart_words>
+    1230:	0004a503          	lw	a0,0(s1)
+    1234:	00100913          	li	s2,1
+    1238:	00000493          	li	s1,0
+    123c:	00000097          	auipc	ra,0x0
+    1240:	eac080e7          	jalr	-340(ra) # 10e8 <uart_decimal>
+    1244:	13c40513          	add	a0,s0,316
+    1248:	00000097          	auipc	ra,0x0
+    124c:	e40080e7          	jalr	-448(ra) # 1088 <uart_words>
+    1250:	000b0c13          	mv	s8,s6
+    1254:	000c2783          	lw	a5,0(s8)
+    1258:	0927fc63          	bgeu	a5,s2,12f0 <main+0x1b8>
+    125c:	15440513          	add	a0,s0,340
+    1260:	00000097          	auipc	ra,0x0
+    1264:	e28080e7          	jalr	-472(ra) # 1088 <uart_words>
+    1268:	00048513          	mv	a0,s1
+    126c:	00000097          	auipc	ra,0x0
+    1270:	e7c080e7          	jalr	-388(ra) # 10e8 <uart_decimal>
+    1274:	16040513          	add	a0,s0,352
+    1278:	00000097          	auipc	ra,0x0
+    127c:	e10080e7          	jalr	-496(ra) # 1088 <uart_words>
+    1280:	0044d793          	srl	a5,s1,0x4
+    1284:	00f7f793          	and	a5,a5,15
+    1288:	00900713          	li	a4,9
+    128c:	03078513          	add	a0,a5,48
+    1290:	00f77463          	bgeu	a4,a5,1298 <main+0x160>
+    1294:	03778513          	add	a0,a5,55
+    1298:	00000097          	auipc	ra,0x0
+    129c:	dd4080e7          	jalr	-556(ra) # 106c <uart_char>
+    12a0:	00f4f793          	and	a5,s1,15
+    12a4:	00900713          	li	a4,9
+    12a8:	03078513          	add	a0,a5,48
+    12ac:	00f77463          	bgeu	a4,a5,12b4 <main+0x17c>
+    12b0:	03778513          	add	a0,a5,55
+    12b4:	00000097          	auipc	ra,0x0
+    12b8:	db8080e7          	jalr	-584(ra) # 106c <uart_char>
+    12bc:	03700793          	li	a5,55
+    12c0:	04f48e63          	beq	s1,a5,131c <main+0x1e4>
+    12c4:	000407b7          	lui	a5,0x40
+    12c8:	00004737          	lui	a4,0x4
+    12cc:	10e7a423          	sw	a4,264(a5) # 40108 <_sidata+0x3ec04>
+    12d0:	16c40513          	add	a0,s0,364
+    12d4:	00000097          	auipc	ra,0x0
+    12d8:	db4080e7          	jalr	-588(ra) # 1088 <uart_words>
+    12dc:	0000006f          	j	12dc <main+0x1a4>
+    12e0:	000d8513          	mv	a0,s11
+    12e4:	00000097          	auipc	ra,0x0
+    12e8:	d88080e7          	jalr	-632(ra) # 106c <uart_char>
+    12ec:	ef5ff06f          	j	11e0 <main+0xa8>
+    12f0:	00090513          	mv	a0,s2
+    12f4:	00000097          	auipc	ra,0x0
+    12f8:	df4080e7          	jalr	-524(ra) # 10e8 <uart_decimal>
+    12fc:	000c2783          	lw	a5,0(s8)
+    1300:	012484b3          	add	s1,s1,s2
+    1304:	00f97863          	bgeu	s2,a5,1314 <main+0x1dc>
+    1308:	000b8513          	mv	a0,s7
+    130c:	00000097          	auipc	ra,0x0
+    1310:	d7c080e7          	jalr	-644(ra) # 1088 <uart_words>
+    1314:	00190913          	add	s2,s2,1
+    1318:	f39ff06f          	j	1250 <main+0x118>
+    131c:	000407b7          	lui	a5,0x40
+    1320:	08000713          	li	a4,128
+    1324:	10e7a423          	sw	a4,264(a5) # 40108 <_sidata+0x3ec04>
+    1328:	18840513          	add	a0,s0,392
+    132c:	00000097          	auipc	ra,0x0
+    1330:	d5c080e7          	jalr	-676(ra) # 1088 <uart_words>
+    1334:	000497b7          	lui	a5,0x49
+    1338:	3e078793          	add	a5,a5,992 # 493e0 <_sidata+0x47edc>
+    133c:	00f12623          	sw	a5,12(sp)
+    1340:	00c12783          	lw	a5,12(sp)
+    1344:	e4078ae3          	beqz	a5,1198 <main+0x60>
+    1348:	00000013          	nop
+    134c:	00c12783          	lw	a5,12(sp)
+    1350:	fff78793          	add	a5,a5,-1
+    1354:	fe9ff06f          	j	133c <main+0x204>
+
+00001358 <logo_runs>:
+    1358:	40f80f0e 0d110b0a 20f80f0e 0e0c290c     ...@....... .)..
+    1368:	310df80f d00f0e0c 0c390b0a 0ab00f0e     ...1......9.....
+    1378:	0e0d410b 490d980f 780f0e0b 0e0c590a     .A.....I...x.Y..
+    1388:	610c600f 500f0e0b 0f0e0b71 0b710a48     .`.a...Pq...H.q.
+    1398:	0d680f0e 0f0e0a59 0a390b90 0c800f0e     ..h.Y.....9.....
+    13a8:	190d280a a00f0e0b 280c110d 0e0a0b0c     .(.........(....
+    13b8:	0b31b00f b80f0e0a 0f0e0b51 0e0b69c0     ..1.....Q....i..
+    13c8:	0a71c00f 61b80f0e a80f0e0b 0e0d510d     ..q....a.....Q..
+    13d8:	0a51980f 0b800f0e 0f0e0d41 0c390d68     ..Q.....A...h.9.
+    13e8:	0d500f0e 0f0e0a31 0a290a30 0a100f0e     ..P.1...0.).....
+    13f8:	0e0d190b 0e0a100f 0000000f              ............
+
+00001404 <text_clear>:
+    1404:	4a325b1b 00485b1b                       .[2J.[H.
+
+0000140c <logo_alphabet>:
+    140c:	00000020 00000028 0000002e 0000002f      ...(......./...
+    141c:	0000002c 0000002a 0000000d 0000000a     ,...*...........
+
+0000142c <text_heading>:
+    142c:	3d3d0a0d 4853203d 49544b41 49202d20     ..=== SHAKTI - I
+    143c:	4d205449 41524441 2d452053 53414c43     IT MADRAS E-CLAS
+    144c:	3d3d2053 520a0d3d 49323356 56207c20     S ===..RV32I | V
+    145c:	71534453 72646175 46206e6f 20414750     SDSquadron FPGA 
+    146c:	696e694d 55207c20 20545241 32353131     Mini | UART 1152
+    147c:	0a0d3030 00000000                       00......
+
+00001484 <text_cycle>:
+    1484:	65440a0d 63206f6d 656c6379 0000203a     ..Demo cycle: ..
+
+00001494 <text_sum>:
+    1494:	75530a0d 666f206d 74203120 3031206f     ..Sum of 1 to 10
+    14a4:	000a0d3a                                :...
+
+000014a8 <text_plus>:
+    14a8:	00202b20                                 + .
+
+000014ac <text_result>:
+    14ac:	45520a0d 544c5553 00203d20              ..RESULT = .
+
+000014b8 <text_hex>:
+    14b8:	65482820 30203a78 00000078               (Hex: 0x...
+
+000014c4 <text_fail>:
+    14c4:	460a0d29 3a4c4941 656e7520 63657078     )..FAIL: unexpec
+    14d4:	20646574 0d6d7573 0000000a              ted sum.....
+
+000014e0 <text_pass>:
+    14e0:	500a0d29 3a535341 6d757320 65686320     )..PASS: sum che
+    14f0:	64656b63 20796220 4b414853 0a0d4954     cked by SHAKTI..
+    1500:	00000000                                ....

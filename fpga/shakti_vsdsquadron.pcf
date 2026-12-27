@@ -1,0 +1,8 @@
+# Internal HFOSC supplies the clock; no external clock pad is required.
+# Active-low CPU reset: internal pull-up permits pin 23 to remain unconnected.
+set_io -pullup yes reset_n 23
+set_io uart_tx 4
+set_io uart_rx 3
+set_io led_green 39
+set_io led_blue 40
+set_io led_red 41

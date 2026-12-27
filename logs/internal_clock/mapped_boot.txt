@@ -1,0 +1,1 @@
+PASS: iCE40 technology-mapped SHAKTI boot, complete UART banner, first green LED (19148 cycles)

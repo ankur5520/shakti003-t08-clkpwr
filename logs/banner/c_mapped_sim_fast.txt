@@ -1,0 +1,17 @@
+Mapped progress: 10000 cycles, 53 UART bytes
+Mapped progress: 20000 cycles, 118 UART bytes
+Mapped progress: 30000 cycles, 182 UART bytes
+Mapped progress: 40000 cycles, 245 UART bytes
+Mapped progress: 50000 cycles, 309 UART bytes
+Mapped progress: 60000 cycles, 373 UART bytes
+Mapped progress: 70000 cycles, 437 UART bytes
+Mapped progress: 80000 cycles, 500 UART bytes
+Mapped progress: 90000 cycles, 564 UART bytes
+Mapped progress: 100000 cycles, 628 UART bytes
+Mapped progress: 110000 cycles, 693 UART bytes
+Mapped progress: 120000 cycles, 757 UART bytes
+Mapped progress: 130000 cycles, 819 UART bytes
+Mapped progress: 140000 cycles, 882 UART bytes
+Mapped progress: 150000 cycles, 945 UART bytes
+Mapped progress: 160000 cycles, 1000 UART bytes
+PASS: C banner, runtime sum 55 / hex 37, all 1046 UART bytes, blue-to-green GPIO (167319 cycles)

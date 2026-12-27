@@ -1,0 +1,17 @@
+/tmp/shakti_iverilog/usr/bin/iverilog -B /tmp/shakti_iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -s tb_multiplier -o build/tb_multiplier rtl/multiplier.v tests/tb_multiplier.v
+/tmp/shakti_iverilog/usr/bin/vvp build/tb_multiplier
+PASS: 204 unsigned multiply results, including maximum/high-bit cases and changing inputs
+/tmp/shakti_iverilog/usr/bin/iverilog -B /tmp/shakti_iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -s tb_bus -o build/tb_bus rtl/vsd_bus_min.v rtl/uart_tx_min.v tests/tb_bus.v
+/tmp/shakti_iverilog/usr/bin/vvp build/tb_bus
+PASS: AW/W independence, byte writes, concurrent I/D reads, stable responses, ROM protection and errors
+/tmp/shakti_iverilog/usr/bin/iverilog -B /tmp/shakti_iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -DNO_ICE40_DEFAULT_ASSIGNMENTS -s tb_regfile -o build/tb_regfile /tmp/shakti_bringup_tools/yowasp_yosys/share/ice40/cells_sim.v rtl/vendor/RegFile.v tests/tb_regfile.v
+/tmp/shakti_iverilog/usr/bin/vvp build/tb_regfile
+PASS: 600 synchronous dual-read register-file vectors, write-first collisions and x0 protection
+python3 tests/generate_cpu_regression.py
+Generated 306 instructions and 111 store expectations
+/tmp/shakti_iverilog/usr/bin/iverilog -B /tmp/shakti_iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -DNO_ICE40_DEFAULT_ASSIGNMENTS -I tests -s tb_cpu_regression -o build/tb_cpu_regression /tmp/shakti_bringup_tools/yowasp_yosys/share/ice40/cells_sim.v rtl/vendor/FIFO1.v rtl/vendor/FIFO2.v rtl/vendor/FIFOL1.v rtl/vendor/RegFile.v rtl/vendor/mkalu.v rtl/vendor/mkcsr.v rtl/vendor/mkcsrfile.v rtl/vendor/mkeclass.v rtl/vendor/mkeclass_axi4lite.v rtl/vendor/mkmuldiv.v rtl/vendor/mkrestoring_div.v rtl/vendor/mkriscv.v rtl/vendor/mkstage1.v rtl/vendor/mkstage2.v rtl/vendor/mkstage3.v rtl/vendor/module_address_valid.v rtl/vendor/module_chk_interrupt.v rtl/vendor/module_decoder_func_32.v rtl/vendor/module_fn_alu.v rtl/vendor/module_fn_decompress.v rtl/vendor/module_singlestep.v rtl/multiplier.v rtl/uart_tx_min.v rtl/vsd_bus_min.v rtl/vsd_soc_min.v rtl/reset_sync.v tests/tb_cpu_regression.v
+/tmp/shakti_iverilog/usr/bin/vvp build/tb_cpu_regression
+PASS: 111 RV32I/CSR/trap store checks; ALU shifts/compares, hazards, load-use, x0, branches, JAL, MISA, CSR RMW, illegal MUL, MRET (2012 cycles)
+/tmp/shakti_iverilog/usr/bin/iverilog -B /tmp/shakti_iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -DNO_ICE40_DEFAULT_ASSIGNMENTS -s tb_soc -o build/tb_soc /tmp/shakti_bringup_tools/yowasp_yosys/share/ice40/cells_sim.v rtl/vendor/FIFO1.v rtl/vendor/FIFO2.v rtl/vendor/FIFOL1.v rtl/vendor/RegFile.v rtl/vendor/mkalu.v rtl/vendor/mkcsr.v rtl/vendor/mkcsrfile.v rtl/vendor/mkeclass.v rtl/vendor/mkeclass_axi4lite.v rtl/vendor/mkmuldiv.v rtl/vendor/mkrestoring_div.v rtl/vendor/mkriscv.v rtl/vendor/mkstage1.v rtl/vendor/mkstage2.v rtl/vendor/mkstage3.v rtl/vendor/module_address_valid.v rtl/vendor/module_chk_interrupt.v rtl/vendor/module_decoder_func_32.v rtl/vendor/module_fn_alu.v rtl/vendor/module_fn_decompress.v rtl/vendor/module_singlestep.v rtl/multiplier.v rtl/uart_tx_min.v rtl/vsd_bus_min.v rtl/vsd_soc_min.v rtl/reset_sync.v tests/tb_soc.v
+/tmp/shakti_iverilog/usr/bin/vvp build/tb_soc
+PASS: Verilog-reduced SHAKTI CPU booted; UART banner and G/B/R/white/off/repeat verified (3062 cycles)

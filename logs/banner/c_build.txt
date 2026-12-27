@@ -1,0 +1,12 @@
+python3 scripts/generate_banner_text.py
+Logo: 827 UART bytes compressed into 172 data bytes
+Generated packed UART text and 1046 expected bytes
+riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -Os -ffreestanding -fno-builtin -fno-pic -fno-stack-protector -fno-jump-tables -msmall-data-limit=0 -mno-relax -mno-save-restore -Wall -Wextra -Werror -DBANNER_DELAY_LOOPS=300000 -nostdlib -nostartfiles -Wl,--no-relax -Wl,--build-id=none -Wl,-T,firmware/linker.ld -Wl,-Map,build/shakti_banner.map firmware/banner_start.S firmware/shakti_banner.c -o build/shakti_banner.elf
+python3 scripts/check_banner_elf.py build/shakti_banner.elf
+PASS: 5 linked functions, 214 32-bit instructions; word-only loads/stores and no M/A/C or system instructions
+riscv64-unknown-elf-size build/shakti_banner.elf
+   text	   data	    bss	    dec	    hex	filename
+   1284	      4	      4	   1292	    50c	build/shakti_banner.elf
+riscv64-unknown-elf-objdump -d build/shakti_banner.elf > build/shakti_banner.dis
+python3 scripts/elf_to_mem.py build/shakti_banner.elf
+Wrote boot.mem and code.mem from ELF load addresses
